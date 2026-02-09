@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Click for Surprise</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: system-ui, Arial, sans-serif;
+            background: radial-gradient(circle at top, #111827, #000);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 28px 22px;
+            border-radius: 18px;
+            width: min(520px, 92vw);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(8px);
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            background: #22c55e;
+            color: #06210f;
+            transition: transform .08s ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .hint {
+            opacity: 0.85;
+            margin-top: 10px;
+        }
+
+        /* popup */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            place-items: center;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 18px;
+        }
+
+        .popup {
+            width: min(560px, 94vw);
+            background: #0b1220;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 22px;
+            padding: 22px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .popup h1 {
+            margin: 6px 0 8px;
+            font-size: 34px;
+        }
+
+        .popup p {
+            margin: 8px 0;
+            font-size: 18px;
+            line-height: 1.35;
+            opacity: 0.95;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-weight: 700;
+        }
+
+        /* confetti */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 14px;
+            opacity: 0.9;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Hey Atif 👀</h2>
+        <p>Warning: clicking the button may cause uncontrollable smiling.</p>
+        <button id="btn">Click for a totally normal message</button>
+        <div class="hint">P.S. This site has been certified 100% nonsense.</div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="popup">
+            <button class="close" id="close">X</button>
+            <h1>Happy Birthday, Atif! 🎂🎉</h1>
+            <p>
+                Congratulations on leveling up!<br />
+                You’re now <b>+1</b> year older, <b>+10</b> times cooler, and still loading… ⏳😄
+            </p>
+            <p>
+                May your Wi-Fi be strong, your biryani be endless, and your problems be as small as a 404. 😌
+            </p>
+            <p><b>Click anywhere to accept your birthday blessings.</b> ✨</p>
+        </div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById("overlay");
+        const btn = document.getElementById("btn");
+        const closeBtn = document.getElementById("close");
+
+        function confettiBurst(count = 120) {
+            for (let i = 0; i < count; i++) {
+                const c = document.createElement("div");
+                c.className = "confetti";
+                c.style.left = Math.random() * 100 + "vw";
+                c.style.background = `hsl(${Math.random() * 360}, 90%, 60%)`;
+                c.style.transform = `rotate(${Math.random() * 360}deg)`;
+                c.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
+                c.style.width = (6 + Math.random() * 10) + "px";
+                c.style.height = (8 + Math.random() * 14) + "px";
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 5200);
+            }
+        }
+
+        btn.addEventListener("click", () => {
+            overlay.style.display = "grid";
+            confettiBurst();
+            // optional: funny alert too
+            setTimeout(() => alert("🚨 Surprise detected! Proceed to Birthday Mode."), 250);
+        });
+
+        function closePopup() {
+            overlay.style.display = "none";
+        }
+
+        closeBtn.addEventListener("click", closePopup);
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) closePopup();
+        });
+    </script>
+</body>
+
+</html>
